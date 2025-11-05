@@ -1,0 +1,124 @@
+<!-- 商品详情弹窗组件 -->
+<view wx:if="{{visible}}" class="detail-mask" catchtap="handleClose">
+  <view class="detail-container" catchtap="stopPropagation">
+    
+    <!-- 商品图片 -->
+    <view class="detail-image-wrapper">
+      <image 
+        class="detail-image" 
+        src="{{product.image}}" 
+        mode="aspectFill">
+      </image>
+      
+      <!-- 关闭按钮 -->
+      <view class="close-btn" bindtap="handleClose">
+        <image class="close-icon" src="/static/but_close.png"></image>
+      </view>
+    </view>
+
+    <!-- 商品信息 -->
+    <view class="detail-info">
+      <!-- 商品名称 -->
+      <view class="detail-name">{{product.name}}</view>
+      
+      <!-- 商品描述 -->
+      <view wx:if="{{product.description}}" class="detail-desc">
+        {{product.description}}
+      </view>
+      
+      <!-- 销量和评分 -->
+      <view class="detail-meta">
+        <text class="meta-item">月销 {{product.sales || 0}}</text>
+        <text wx:if="{{product.rating}}" class="meta-item">⭐️ {{product.rating}}</text>
+      </view>
+      
+      <!-- 菜品规格选择 -->
+      <view wx:if="{{product.type === 1 && product.flavors && product.flavors.length > 0}}" class="flavor-section">
+        <view class="section-title">选择规格</view>
+        
+        <scroll-view class="flavor-list" scroll-y="true">
+          <view 
+            wx:for="{{product.flavors}}" 
+            wx:key="name" 
+            class="flavor-group">
+            
+            <view class="flavor-name">{{item.name}}</view>
+            
+            <view class="flavor-options">
+              <view 
+                wx:for="{{item.value}}" 
+                wx:for-item="option"
+                wx:for-index="optionIdx"
+                wx:key="*this"
+                class="flavor-option {{selectedFlavors[item.name] === option ? 'selected' : ''}}"
+                bindtap="handleFlavorSelect"
+                data-flavor-name="{{item.name}}"
+                data-option="{{option}}">
+                {{option}}
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+      
+      <!-- 套餐包含的菜品 -->
+      <view wx:if="{{product.type === 2 && setmealDishes && setmealDishes.length > 0}}" class="setmeal-section">
+        <view class="section-title">套餐包含</view>
+        
+        <scroll-view class="setmeal-dishes" scroll-y="true">
+          <view 
+            wx:for="{{setmealDishes}}" 
+            wx:key="id" 
+            class="setmeal-dish">
+            
+            <image 
+              class="setmeal-dish-image" 
+              src="{{item.image}}" 
+              mode="aspectFill">
+            </image>
+            
+            <view class="setmeal-dish-info">
+              <text class="setmeal-dish-name">{{item.name}}</text>
+              <text class="setmeal-dish-copies">x{{item.copies}}</text>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="detail-footer">
+      <!-- 价格 -->
+      <view class="detail-price">
+        <text class="price-symbol">¥</text>
+        <text class="price-value">{{product.price}}</text>
+      </view>
+      
+      <!-- 数量控制 or 加入购物车 -->
+      <view class="detail-actions">
+        <!-- 如果购物车中有该商品，显示数量控制 -->
+        <view wx:if="{{cartQuantity > 0}}" class="quantity-control">
+          <image 
+            class="control-btn" 
+            src="/static/btn_red.png"
+            bindtap="handleSubtract">
+          </image>
+          
+          <text class="quantity-text">{{cartQuantity}}</text>
+          
+          <image 
+            class="control-btn" 
+            src="/static/btn_add.png"
+            bindtap="handleAdd">
+          </image>
+        </view>
+        
+        <!-- 否则显示"加入购物车"按钮 -->
+        <view wx:else class="add-cart-btn" bindtap="handleAdd">
+          加入购物车
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+

@@ -1,0 +1,93 @@
+package com.sky.utils;
+
+import com.aliyun.oss.ClientException;
+import com.aliyun.oss.OSS;
+import com.aliyun.oss.OSSClientBuilder;
+import com.aliyun.oss.OSSException;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.extern.slf4j.Slf4j;
+import java.io.ByteArrayInputStream;
+
+/**
+ * 阿里云OSS对象存储工具类
+ * 提供文件上传到阿里云OSS的功能
+ * 
+ * @author sky
+ * @since 2024-01-01
+ */
+@Data
+@AllArgsConstructor
+@Slf4j
+public class AliOssUtil {
+
+    /**
+     * OSS服务端点（Endpoint）
+     */
+    private String endpoint;
+    
+    /**
+     * 阿里云AccessKey ID
+     */
+    private String accessKeyId;
+    
+    /**
+     * 阿里云AccessKey Secret
+     */
+    private String accessKeySecret;
+    
+    /**
+     * OSS存储桶名称（Bucket Name）
+     */
+    private String bucketName;
+
+    /**
+     * 文件上传到阿里云OSS
+     * 将文件字节数组上传到指定的OSS存储桶
+     * 
+     * @param bytes 文件字节数组
+     * @param objectName OSS对象名称（文件在OSS中的路径和文件名）
+     * @return String 文件访问URL，格式为：https://bucketName.endpoint/objectName
+     * @throws OSSException OSS服务异常
+     * @throws ClientException 客户端异常
+     */
+    public String upload(byte[] bytes, String objectName) {
+
+        // 创建OSSClient实例。
+        OSS ossClient = new OSSClientBuilder().build(endpoint, accessKeyId, accessKeySecret);
+
+        try {
+            // 创建PutObject请求。
+            ossClient.putObject(bucketName, objectName, new ByteArrayInputStream(bytes));
+        } catch (OSSException oe) {
+            System.out.println("Caught an OSSException, which means your request made it to OSS, "
+                    + "but was rejected with an error response for some reason.");
+            System.out.println("Error Message:" + oe.getErrorMessage());
+            System.out.println("Error Code:" + oe.getErrorCode());
+            System.out.println("Request ID:" + oe.getRequestId());
+            System.out.println("Host ID:" + oe.getHostId());
+        } catch (ClientException ce) {
+            System.out.println("Caught an ClientException, which means the client encountered "
+                    + "a serious internal problem while trying to communicate with OSS, "
+                    + "such as not being able to access the network.");
+            System.out.println("Error Message:" + ce.getMessage());
+        } finally {
+            if (ossClient != null) {
+                ossClient.shutdown();
+            }
+        }
+
+        //文件访问路径规则 https://BucketName.Endpoint/ObjectName
+        StringBuilder stringBuilder = new StringBuilder("https://");
+        stringBuilder
+                .append(bucketName)
+                .append(".")
+                .append(endpoint)
+                .append("/")
+                .append(objectName);
+
+        log.info("文件上传到:{}", stringBuilder.toString());
+
+        return stringBuilder.toString();
+    }
+}

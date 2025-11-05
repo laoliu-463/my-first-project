@@ -1,0 +1,75 @@
+<!-- 用户信息授权示例页面 -->
+<view class="container">
+  <!-- 未授权状态 -->
+  <block wx:if="{{!hasUserInfo}}">
+    <view class="auth-container">
+      <image class="logo" src="/static/logo.png"></image>
+      <text class="app-name">苍穹外卖</text>
+      <text class="auth-desc">授权后可享受更多服务</text>
+      
+      <button 
+        class="auth-button" 
+        bindtap="handleGetUserProfile">
+        <image class="btn-icon" src="/static/wechat-icon.png"></image>
+        <text class="btn-text">微信授权登录</text>
+      </button>
+      
+      <view class="privacy-notice">
+        <text class="notice-text">点击授权即表示同意</text>
+        <text class="link">《用户协议》</text>
+        <text class="notice-text">和</text>
+        <text class="link">《隐私政策》</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 已授权状态 -->
+  <block wx:else>
+    <view class="user-container">
+      <!-- 用户信息卡片 -->
+      <view class="user-card">
+        <image 
+          class="avatar" 
+          src="{{userProfile.avatarUrl}}" 
+          mode="aspectFill">
+        </image>
+        <view class="user-info">
+          <view class="nickname-row">
+            <text class="nickname">{{userProfile.nickName}}</text>
+            <!-- 性别图标 -->
+            <image 
+              wx:if="{{userProfile.gender === 1}}" 
+              class="gender-icon" 
+              src="/static/boy.png">
+            </image>
+            <image 
+              wx:if="{{userProfile.gender === 2}}" 
+              class="gender-icon" 
+              src="/static/girl.png">
+            </image>
+          </view>
+          <text class="location">{{userProfile.province}} · {{userProfile.city}}</text>
+        </view>
+      </view>
+
+      <!-- 功能区域 -->
+      <view class="features">
+        <view class="feature-item" bindtap="goToOrders">
+          <image class="feature-icon" src="/static/order-icon.png"></image>
+          <text class="feature-text">我的订单</text>
+        </view>
+        
+        <view class="feature-item" bindtap="goToAddress">
+          <image class="feature-icon" src="/static/address-icon.png"></image>
+          <text class="feature-text">地址管理</text>
+        </view>
+        
+        <view class="feature-item" bindtap="goToSettings">
+          <image class="feature-icon" src="/static/settings-icon.png"></image>
+          <text class="feature-text">设置</text>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>
+

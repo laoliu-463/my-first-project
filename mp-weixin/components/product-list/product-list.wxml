@@ -1,0 +1,114 @@
+<!-- 商品列表组件 -->
+<view class="product-list-container">
+  <!-- 列表为空 -->
+  <view wx:if="{{productList.length === 0 && !loading}}" class="empty-list">
+    <image class="empty-icon" src="/static/empty_dish.png"></image>
+    <text class="empty-text">暂无商品</text>
+    <text class="empty-tip">该分类下暂时没有商品~</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:elif="{{loading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 商品列表 -->
+  <scroll-view wx:else class="product-scroll" scroll-y="true" enable-back-to-top="true">
+    <view 
+      wx:for="{{productList}}" 
+      wx:key="id" 
+      class="product-item"
+      bindtap="handleItemClick"
+      data-product="{{item}}">
+      
+      <!-- 商品图片 -->
+      <view class="product-image-wrapper">
+        <image 
+          class="product-image" 
+          src="{{item.image}}" 
+          mode="aspectFill"
+          lazy-load="true">
+        </image>
+        
+        <!-- 状态标签 -->
+        <view wx:if="{{item.status === 0}}" class="product-tag sold-out">
+          已售罄
+        </view>
+        <view wx:elif="{{item.status === 2}}" class="product-tag new-product">
+          新品
+        </view>
+      </view>
+
+      <!-- 商品信息 -->
+      <view class="product-info">
+        <!-- 商品名称 -->
+        <view class="product-name">{{item.name}}</view>
+        
+        <!-- 商品描述 -->
+        <view wx:if="{{item.description}}" class="product-desc">
+          {{item.description}}
+        </view>
+        
+        <!-- 销量 -->
+        <view class="product-meta">
+          <text class="product-sales">月销 {{item.sales || 0}}</text>
+          <text wx:if="{{item.type === 2}}" class="product-type-tag">套餐</text>
+        </view>
+        
+        <!-- 价格和操作 -->
+        <view class="product-footer">
+          <view class="product-price">
+            <text class="price-symbol">¥</text>
+            <text class="price-value">{{item.price}}</text>
+          </view>
+          
+          <!-- 操作按钮 -->
+          <view class="product-actions">
+            <!-- 有规格：显示"选择规格"按钮 -->
+            <view 
+              wx:if="{{item.flavors && item.flavors.length > 0}}"
+              class="spec-btn"
+              catchtap="handleSelectSpec"
+              data-product="{{item}}">
+              选择规格
+            </view>
+            
+            <!-- 无规格：显示加减按钮 -->
+            <view wx:else class="quantity-control">
+              <!-- 减少按钮 -->
+              <image 
+                wx:if="{{item.cartQuantity > 0}}"
+                class="control-btn sub-btn" 
+                src="/static/btn_red.png"
+                catchtap="handleSubtract"
+                data-product="{{item}}">
+              </image>
+              
+              <!-- 数量显示 -->
+              <text wx:if="{{item.cartQuantity > 0}}" class="quantity-text">
+                {{item.cartQuantity}}
+              </text>
+              
+              <!-- 添加按钮 -->
+              <image 
+                class="control-btn add-btn" 
+                src="/static/btn_add.png"
+                catchtap="handleAdd"
+                data-product="{{item}}">
+              </image>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 底部占位 -->
+    <view class="list-footer">
+      <text wx:if="{{productList.length > 0}}" class="footer-text">
+        共 {{productList.length}} 个商品
+      </text>
+    </view>
+  </scroll-view>
+</view>
+

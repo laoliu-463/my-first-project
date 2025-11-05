@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "搜索商品",
+  "usingComponents": {
+    "product-list": "../../components/product-list/product-list",
+    "product-detail": "../../components/product-detail/product-detail"
+  }
+}
+

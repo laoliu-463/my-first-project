@@ -1,0 +1,258 @@
+/* 商品列表组件样式 */
+
+.product-list-container {
+  width: 100%;
+  height: 100%;
+  background-color: #f5f5f5;
+}
+
+/* 空状态 */
+.empty-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.empty-tip {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 加载中 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #f3f3f3;
+  border-top: 4rpx solid #ffd04b;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 滚动容器 */
+.product-scroll {
+  width: 100%;
+  height: 100%;
+}
+
+/* 商品项 */
+.product-item {
+  display: flex;
+  background-color: #fff;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.3s;
+}
+
+.product-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 商品图片区域 */
+.product-image-wrapper {
+  position: relative;
+  width: 180rpx;
+  height: 180rpx;
+  flex-shrink: 0;
+  margin-right: 24rpx;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 12rpx;
+  object-fit: cover;
+}
+
+/* 状态标签 */
+.product-tag {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  padding: 4rpx 12rpx;
+  font-size: 20rpx;
+  color: #fff;
+  border-radius: 4rpx;
+}
+
+.sold-out {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.new-product {
+  background-color: #ff4d4f;
+}
+
+/* 商品信息 */
+.product-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 商品名称 */
+.product-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  margin-bottom: 8rpx;
+}
+
+/* 商品描述 */
+.product-desc {
+  font-size: 24rpx;
+  color: #999;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 12rpx;
+}
+
+/* 商品元数据 */
+.product-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.product-sales {
+  font-size: 24rpx;
+  color: #999;
+  margin-right: 16rpx;
+}
+
+.product-type-tag {
+  padding: 2rpx 8rpx;
+  font-size: 20rpx;
+  color: #ffd04b;
+  border: 1rpx solid #ffd04b;
+  border-radius: 4rpx;
+}
+
+/* 底部：价格和操作 */
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 价格 */
+.product-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.price-symbol {
+  font-size: 24rpx;
+  color: #ff4d4f;
+  font-weight: 500;
+  margin-right: 4rpx;
+}
+
+.price-value {
+  font-size: 36rpx;
+  color: #ff4d4f;
+  font-weight: bold;
+}
+
+/* 操作区域 */
+.product-actions {
+  display: flex;
+  align-items: center;
+}
+
+/* 选择规格按钮 */
+.spec-btn {
+  padding: 8rpx 24rpx;
+  font-size: 26rpx;
+  color: #ffd04b;
+  background-color: rgba(255, 208, 75, 0.1);
+  border: 1rpx solid #ffd04b;
+  border-radius: 32rpx;
+  transition: all 0.3s;
+}
+
+.spec-btn:active {
+  background-color: #ffd04b;
+  color: #fff;
+}
+
+/* 数量控制 */
+.quantity-control {
+  display: flex;
+  align-items: center;
+}
+
+.control-btn {
+  width: 48rpx;
+  height: 48rpx;
+  transition: transform 0.2s;
+}
+
+.control-btn:active {
+  transform: scale(0.9);
+}
+
+.quantity-text {
+  margin: 0 16rpx;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  min-width: 40rpx;
+  text-align: center;
+}
+
+/* 列表底部 */
+.list-footer {
+  padding: 40rpx 0;
+  text-align: center;
+}
+
+.footer-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
